@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra Historia ❤️</title>
+
+<style>
+body{
+    margin:0;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    font-family: 'Arial';
+}
+
+/* Corazones */
+.heart{
+    position:absolute;
+    color:red;
+    font-size:18px;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+
+/* Libro */
+.book{
+    width:90vw;
+    max-width:400px;
+    height:75vh;
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+}
+
+/* Página estilo cuaderno rosado */
+.page{
+    position:absolute;
+    width:100%;
+    height:100%;
+    padding:25px;
+    box-sizing:border-box;
+    border-radius:20px;
+
+    /* Fondo rosado + líneas */
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            #ffe4ec,
+            #ffe4ec 28px,
+            #ffb6c1 29px
+        );
+
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+
+    transform:translateX(100%);
+    transition:0.6s;
+}
+
+/* Página activa */
+.page.active{
+    transform:translateX(0);
+}
+
+/* Página anterior */
+.page.prev{
+    transform:translateX(-100%);
+}
+
+/* Texto */
+h2,h3{
+    color:#ff4d6d;
+}
+p{
+    color:#444;
+}
+
+/* Botón */
+button{
+    margin-top:15px;
+    padding:10px 15px;
+    border:none;
+    background:#ff4d6d;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover{
+    transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<!-- Corazones -->
+<script>
+for(let i=0;i<25;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(3+Math.random()*5)+"s";
+    document.body.appendChild(h);
+}
+</script>
+
+<div class="book">
+
+<div class="page active">
+<h2>Nuestra Historia ❤️</h2>
+<p>Para Fátima…</p>
+<button onclick="next()">Abrir</button>
+</div>
+
+<div class="page">
+<h3>El reencuentro</h3>
+<p>No fue casualidad… fue el destino.</p>
+<p>Volver a coincidir contigo cambió todo.</p>
+<button onclick="next()">Siguiente</button>
+</div>
+
+<div class="page">
+<h3>Días contigo</h3>
+<p>Hay algo especial en los días que te veo…</p>
+<p>Todo se siente mejor.</p>
+<button onclick="next()">Siguiente</button>
+</div>
+
+<div class="page">
+<h3>Todo de ti</h3>
+<p>No es solo una cosa… es todo.</p>
+<p>Eres la razón de muchas de mis sonrisas.</p>
+<button onclick="next()">Siguiente</button>
+</div>
+
+<div class="page">
+<h3>Me di cuenta</h3>
+<p>Cada vez quería más tiempo contigo…</p>
+<p>Ahí entendí que eras especial.</p>
+<button onclick="next()">Siguiente</button>
+</div>
+
+<div class="page">
+<h3>Futuro</h3>
+<p>No quiero algo pasajero…</p>
+<p>Quiero toda una vida contigo.</p>
+<button onclick="next()">Siguiente</button>
+</div>
+
+<div class="page">
+<h3>Final ❤️</h3>
+<p>Eres lo mejor que me ha pasado.</p>
+<p>Te elegiría una y mil veces más.</p>
+<h3>Te amo Fátima 💖</h3>
+</div>
+
+</div>
+
+<script>
+let pages = document.querySelectorAll(".page");
+let current = 0;
+
+function next(){
+    pages[current].classList.remove("active");
+    pages[current].classList.add("prev");
+
+    current++;
+
+    if(current < pages.length){
+        pages[current].classList.add("active");
+    }
+}
+</script>
+
+</body>
+</html>
